@@ -11,9 +11,9 @@ export default function HorizontalGallery() {
     const mm = gsap.matchMedia();
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const dist = () => track.current.scrollWidth - innerWidth;
-      gsap.to(track.current, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: root.current, pin: true, scrub: 1, end: () => '+=' + dist(), invalidateOnRefresh: true,
+      const tween = gsap.to(track.current, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: root.current, pin: true, scrub: 1, end: () => '+=' + dist(), invalidateOnRefresh: true,
         onUpdate: (s) => setN(Math.min(8, Math.floor(s.progress * 8) + 1)) } });
-      gsap.utils.toArray('.hg-img').forEach((el) => gsap.to(el, { xPercent: -12, ease: 'none', scrollTrigger: { trigger: el, containerAnimation: ScrollTrigger.getAll()[0]?.animation, scrub: true } }));
+      gsap.utils.toArray('.hg-img').forEach((el) => gsap.to(el, { xPercent: -12, ease: 'none', scrollTrigger: { trigger: el, containerAnimation: tween, scrub: true } }));
     });
     return () => mm.revert();
   }, []);
